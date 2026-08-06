@@ -26,11 +26,11 @@ dialog.innerHTML = `
     </label>
 
     <div class="email-dialog__actions">
-      <button class="email-dialog__gmail" type="submit" data-email-method="gmail">
+      <a class="email-dialog__gmail" href="https://mail.google.com/mail/" target="_blank" rel="noopener noreferrer" data-gmail-link>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="gmail-blue" d="M3 6.8 12 13.6V20H5a2 2 0 0 1-2-2Z"></path><path class="gmail-green" d="M21 6.8V18a2 2 0 0 1-2 2h-7v-6.4Z"></path><path class="gmail-red" d="M21 6.8 18.3 5 12 9.8 5.7 5 3 6.8V5.5A2.5 2.5 0 0 1 7 3.5l5 3.8 5-3.8a2.5 2.5 0 0 1 4 2Z"></path><path class="gmail-yellow" d="M3 6.8 5.7 5 12 9.8 18.3 5 21 6.8 12 13.6Z"></path></svg>
         Continue with Gmail
-      </button>
-      <button class="email-dialog__other" type="submit" data-email-method="mailto">
+      </a>
+      <button class="email-dialog__other" type="submit">
         Use another email app
       </button>
     </div>
@@ -44,6 +44,7 @@ document.body.append(dialog);
 
 const emailForm = dialog.querySelector("[data-email-form]");
 const firstField = dialog.querySelector('[name="customer_name"]');
+const gmailLink = dialog.querySelector("[data-gmail-link]");
 let draft = null;
 
 function closeDialog() {
@@ -59,37 +60,59 @@ function buildBody(name, replyEmail) {
   ].join("\n");
 }
 
+function getCustomerDetails() {
+  const formData = new FormData(emailForm);
+  return {
+    name: String(formData.get("customer_name") || "").trim(),
+    replyEmail: String(formData.get("customer_email") || "").trim(),
+  };
+}
+
+function updateGmailLink() {
+  if (!draft) return;
+
+  const { name, replyEmail } = getCustomerDetails();
+  const params = new URLSearchParams({
+    view: "cm",
+    fs: "1",
+    tf: "cm",
+    to: DAN_EMAIL,
+    su: draft.subject,
+    body: buildBody(name, replyEmail),
+  });
+
+  gmailLink.href = `https://mail.google.com/mail/?${params}`;
+}
+
 window.emailComposer = {
   open({ subject, lines }) {
     draft = { subject, lines: [...lines] };
     emailForm.reset();
+    gmailLink.href = "https://mail.google.com/mail/";
     dialog.showModal();
     firstField.focus();
   },
 };
 
+emailForm.addEventListener("input", updateGmailLink);
+
+gmailLink.addEventListener("click", (event) => {
+  if (!emailForm.reportValidity() || !draft) {
+    event.preventDefault();
+    return;
+  }
+
+  updateGmailLink();
+  window.setTimeout(closeDialog, 0);
+});
+
 emailForm.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!emailForm.reportValidity() || !draft) return;
 
-  const formData = new FormData(emailForm);
-  const name = String(formData.get("customer_name") || "").trim();
-  const replyEmail = String(formData.get("customer_email") || "").trim();
+  const { name, replyEmail } = getCustomerDetails();
   const body = buildBody(name, replyEmail);
-  const method = event.submitter?.dataset.emailMethod;
-
-  if (method === "gmail") {
-    const params = new URLSearchParams({
-      view: "cm",
-      fs: "1",
-      to: DAN_EMAIL,
-      su: draft.subject,
-      body,
-    });
-    window.open(`https://mail.google.com/mail/?${params}`, "_blank", "noopener,noreferrer");
-  } else {
-    window.location.href = `mailto:${DAN_EMAIL}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(body)}`;
-  }
+  window.location.href = `mailto:${DAN_EMAIL}?subject=${encodeURIComponent(draft.subject)}&body=${encodeURIComponent(body)}`;
 
   closeDialog();
 });

@@ -131,12 +131,15 @@
   margin-top: 22px;
 }
 
-.email-dialog__actions button {
+.email-dialog__actions button,
+.email-dialog__actions a {
   min-height: 52px;
   padding: 10px 14px;
   border-radius: 12px;
   font: inherit;
   font-weight: 800;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
 }
 

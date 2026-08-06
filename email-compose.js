@@ -13,7 +13,7 @@ dialog.innerHTML = `
     </div>
     <p class="email-dialog__eyebrow">Email enquiry</p>
     <h2 id="email-dialog-title">How would you like to email Dan?</h2>
-    <p class="email-dialog__intro">Add your details so Dan knows where to reply, then choose Gmail or another email app.</p>
+    <p class="email-dialog__intro">Add optional contact details, or continue straight to Gmail and use your signed-in Google account.</p>
 
     <label class="email-dialog__field">
       <span>Your name <small>(optional)</small></span>
@@ -21,12 +21,12 @@ dialog.innerHTML = `
     </label>
 
     <label class="email-dialog__field">
-      <span>Your email address</span>
-      <input type="email" name="customer_email" autocomplete="email" placeholder="you@example.com" required>
+      <span>Your email address <small>(optional)</small></span>
+      <input type="email" name="customer_email" autocomplete="email" placeholder="Optional — you@example.com">
     </label>
 
     <div class="email-dialog__actions">
-      <a class="email-dialog__gmail" href="https://mail.google.com/mail/" target="_blank" rel="noopener noreferrer" data-gmail-link>
+      <a class="email-dialog__gmail" href="https://mail.google.com/mail/" data-gmail-link>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="gmail-blue" d="M3 6.8 12 13.6V20H5a2 2 0 0 1-2-2Z"></path><path class="gmail-green" d="M21 6.8V18a2 2 0 0 1-2 2h-7v-6.4Z"></path><path class="gmail-red" d="M21 6.8 18.3 5 12 9.8 5.7 5 3 6.8V5.5A2.5 2.5 0 0 1 7 3.5l5 3.8 5-3.8a2.5 2.5 0 0 1 4 2Z"></path><path class="gmail-yellow" d="M3 6.8 5.7 5 12 9.8 18.3 5 21 6.8 12 13.6Z"></path></svg>
         Continue with Gmail
       </a>
@@ -36,7 +36,7 @@ dialog.innerHTML = `
     </div>
 
     <p class="email-dialog__privacy">
-      Your details are only added to the draft. This website does not store them or send anything until you press Send in your email service. Gmail sign-in happens securely on Google.
+      With Gmail, your signed-in Google account is the reply address. Any details you enter here are only added to the draft. This website does not store them or send anything.
     </p>
   </form>
 `;
@@ -52,12 +52,13 @@ function closeDialog() {
 }
 
 function buildBody(name, replyEmail) {
-  return [
-    `Name: ${name || "Not provided"}`,
-    `Reply email: ${replyEmail}`,
-    "",
-    ...draft.lines,
-  ].join("\n");
+  const contactLines = [];
+
+  if (name) contactLines.push(`Name: ${name}`);
+  if (replyEmail) contactLines.push(`Reply email: ${replyEmail}`);
+  if (contactLines.length) contactLines.push("");
+
+  return [...contactLines, ...draft.lines].join("\n");
 }
 
 function getCustomerDetails() {

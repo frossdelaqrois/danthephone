@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Browse an example range of phone cases, chargers, cables and accessories from Dan the Phone in Greystones."
+    >
+    <meta name="theme-color" content="#102a43">
+    <meta property="og:title" content="Shop Accessories | Dan the Phone">
+    <meta
+      property="og:description"
+      content="Example phone accessories catalogue with basket and order enquiry from Dan the Phone."
+    >
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://frossdelaqrois.github.io/danthephone/shop.html">
+    <meta property="og:image" content="assets/shop/shockproof-case.webp">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="shop.css">
+    <title>Shop Accessories | Dan the Phone</title>
+  </head>
+  <body class="shop-page">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <section class="announcement" aria-label="Shop information">
+      <div class="container announcement__inner">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span><strong>Example shop</strong> · Ask Dan to confirm stock and pricing</span>
+        <span class="announcement__closed">Collection in Greystones</span>
+      </div>
+    </section>
+
+    <header class="site-header" data-header>
+      <div class="container site-header__inner">
+        <a class="brand" href="index.html" aria-label="Dan the Phone home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40">
+              <rect x="10" y="3" width="20" height="34" rx="6"></rect>
+              <path d="M16 8h8M18 32h4"></path>
+              <path class="brand__spark" d="m26 15-8 11 2-8h-6l8-10-2 7h6Z"></path>
+            </svg>
+          </span>
+          <span class="brand__text">Dan<span>the</span>phone</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Toggle navigation</span>
+          <span></span><span></span><span></span>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <a class="is-current" href="shop.html" aria-current="page">Shop</a>
+          <a href="index.html#services">Repairs</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#contact">Visit us</a>
+          <button class="button button--small button--dark cart-trigger" type="button" data-cart-open>
+            Basket
+            <span class="cart-count" data-cart-count>0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="shop-hero">
+        <div class="container shop-hero__grid">
+          <div>
+            <p class="eyebrow"><span></span> Accessories &amp; essentials</p>
+            <h1>Good gear for the tech you use every day.</h1>
+            <p>
+              Explore an example collection of protective, charging and everyday phone
+              accessories. Build your basket and send Dan an order enquiry in a few taps.
+            </p>
+            <a class="button button--primary" href="#products">
+              Browse products
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"></path></svg>
+            </a>
+          </div>
+          <div class="shop-hero__feature">
+            <img
+              src="assets/shop/magnetic-charging-stand.webp"
+              alt="Navy magnetic wireless charging stand"
+              width="1024"
+              height="1024"
+            >
+            <div class="shop-hero__feature-copy">
+              <span>Featured</span>
+              <strong>Magnetic charging stand</strong>
+              <small>Example price · €34.99</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shop-benefits" aria-label="How the example shop works">
+        <div class="container shop-benefits__grid">
+          <div>
+            <span class="shop-benefits__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM7 7V5h10v2"></path><path d="M3 12h18"></path></svg>
+            </span>
+            <span><strong>Add to basket</strong><small>No account needed</small></span>
+          </div>
+          <div>
+            <span class="shop-benefits__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"></path><path d="m5 7 7 6 7-6"></path></svg>
+            </span>
+            <span><strong>Send your order</strong><small>Checkout opens email</small></span>
+          </div>
+          <div>
+            <span class="shop-benefits__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+            </span>
+            <span><strong>Collect locally</strong><small>Greystones, Co. Wicklow</small></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="shop-catalogue" id="products">
+        <div class="container">
+          <div class="shop-heading">
+            <div>
+              <p class="eyebrow"><span></span> Shop the collection</p>
+              <h2>Phone accessories</h2>
+            </div>
+            <div class="catalogue-note">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
+              <p><strong>Example catalogue.</strong> Dan will confirm the current model compatibility, availability and final price before purchase.</p>
+            </div>
+          </div>
+
+          <div class="catalogue-tools">
+            <label class="product-search">
+              <span class="sr-only">Search products</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 5 5"></path></svg>
+              <input type="search" placeholder="Search accessories…" data-product-search>
+            </label>
+            <div class="category-filters" role="group" aria-label="Filter products">
+              <button type="button" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" data-filter="protection" aria-pressed="false">Protection</button>
+              <button type="button" data-filter="power" aria-pressed="false">Power</button>
+              <button type="button" data-filter="cables" aria-pressed="false">Cables</button>
+            </div>
+          </div>
+
+          <div class="product-grid" data-product-grid>
+            <article class="product-card" data-product-card data-category="protection" data-search="shield shockproof case protection navy">
+              <div class="product-card__image">
+                <span class="product-badge">Popular</span>
+                <img src="assets/shop/shockproof-case.webp" alt="Navy shockproof smartphone case" loading="lazy" width="1024" height="1024">
+              </div>
+              <div class="product-card__content">
+                <p class="product-card__category">Protection</p>
+                <h3>Shield shockproof case</h3>
+                <p>Matte protective case with reinforced corners and a secure everyday grip.</p>
+                <div class="product-card__buy">
+                  <span><small>Example price</small><strong>€24.99</strong></span>
+                  <button type="button" data-add-product="shield-case">Add to basket</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-card data-category="power" data-search="20w fast usb c charger wall plug power">
+              <div class="product-card__image">
+                <span class="product-badge product-badge--mint">Fast charge</span>
+                <img src="assets/shop/usb-c-charger.webp" alt="White USB-C fast wall charger" loading="lazy" width="1024" height="1024">
+              </div>
+              <div class="product-card__content">
+                <p class="product-card__category">Power</p>
+                <h3>20W USB-C fast charger</h3>
+                <p>Compact Irish three-pin wall charger for quick, reliable everyday charging.</p>
+                <div class="product-card__buy">
+                  <span><small>Example price</small><strong>€19.99</strong></span>
+                  <button type="button" data-add-product="fast-charger">Add to basket</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-card data-category="protection" data-search="tempered glass screen protector two pack kit protection">
+              <div class="product-card__image">
+                <img src="assets/shop/screen-protector-kit.webp" alt="Tempered glass screen protector installation kit" loading="lazy" width="1024" height="1024">
+              </div>
+              <div class="product-card__content">
+                <p class="product-card__category">Protection</p>
+                <h3>Tempered glass 2-pack</h3>
+                <p>Two clear protectors with an alignment frame and cleaning cloth.</p>
+                <div class="product-card__buy">
+                  <span><small>Example price</small><strong>€14.99</strong></span>
+                  <button type="button" data-add-product="glass-pack">Add to basket</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-card data-category="cables" data-search="braided usb c cable two metre charging cable">
+              <div class="product-card__image">
+                <span class="product-badge">2 metres</span>
+                <img src="assets/shop/braided-usb-c-cable.webp" alt="Navy braided USB-C charging cable" loading="lazy" width="1024" height="1024">
+              </div>
+              <div class="product-card__content">
+                <p class="product-card__category">Cables</p>
+                <h3>Braided USB-C cable</h3>
+                <p>A durable two-metre USB-C to USB-C cable with reinforced connectors.</p>
+                <div class="product-card__buy">
+                  <span><small>Example price</small><strong>€12.99</strong></span>
+                  <button type="button" data-add-product="braided-cable">Add to basket</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-card data-category="power" data-search="magnetic wireless charging stand power desk">
+              <div class="product-card__image">
+                <img src="assets/shop/magnetic-charging-stand.webp" alt="Navy magnetic wireless charging stand" loading="lazy" width="1024" height="1024">
+              </div>
+              <div class="product-card__content">
+                <p class="product-card__category">Power</p>
+                <h3>Magnetic charging stand</h3>
+                <p>Keep a compatible phone visible and powered at your desk or bedside.</p>
+                <div class="product-card__buy">
+                  <span><small>Example price</small><strong>€34.99</strong></span>
+                  <button type="button" data-add-product="charging-stand">Add to basket</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-product-card data-category="power" data-search="portable power bank 10000 mah usb c travel">
+              <div class="product-card__image">
+                <span class="product-badge product-badge--mint">10,000 mAh</span>
+                <img src="assets/shop/power-bank.webp" alt="Slim navy portable power bank" loading="lazy" width="1024" height="1024">
+              </div>
+              <div class="product-card__content">
+                <p class="product-card__category">Power</p>
+                <h3>Travel power bank</h3>
+                <p>Slim portable backup power with USB-C charging for days on the move.</p>
+                <div class="product-card__buy">
+                  <span><small>Example price</small><strong>€29.99</strong></span>
+                  <button type="button" data-add-product="power-bank">Add to basket</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <p class="empty-search" data-empty-search hidden>No products match that search. Try another term or category.</p>
+        </div>
+      </section>
+
+      <section class="shop-help">
+        <div class="container shop-help__inner">
+          <div>
+            <p class="eyebrow eyebrow--light"><span></span> Not sure what fits?</p>
+            <h2>Bring your device in.</h2>
+            <p>Dan can help identify the right accessory for your phone or tablet.</p>
+          </div>
+          <div class="shop-help__actions">
+            <a class="button button--primary" href="tel:012556006">Call&nbsp;(01)&nbsp;255&nbsp;6006</a>
+            <a class="button shop-help__secondary" href="index.html#contact">Get directions</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__top">
+        <div>
+          <a class="brand brand--footer" href="index.html">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><rect x="10" y="3" width="20" height="34" rx="6"></rect><path d="M16 8h8M18 32h4"></path><path class="brand__spark" d="m26 15-8 11 2-8h-6l8-10-2 7h6Z"></path></svg>
+            </span>
+            <span class="brand__text">Dan<span>the</span>phone</span>
+          </a>
+          <p>Smartphone repair, made personal.</p>
+        </div>
+        <div class="site-footer__links">
+          <a href="shop.html">Shop</a>
+          <a href="index.html#services">Repairs</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+      </div>
+      <div class="container site-footer__bottom">
+        <span>© <span data-year></span> Danthephone</span>
+        <span>2 Rockview, Hillside Road, Greystones</span>
+      </div>
+    </footer>
+
+    <div class="cart-overlay" data-cart-overlay></div>
+    <aside class="cart-drawer" aria-labelledby="cart-title" inert data-cart-drawer>
+      <div class="cart-drawer__header">
+        <div>
+          <p>Your order</p>
+          <h2 id="cart-title">Basket <span data-cart-count-heading>(0)</span></h2>
+        </div>
+        <button type="button" class="cart-close" aria-label="Close basket" data-cart-close>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+
+      <div class="cart-drawer__body" data-cart-items>
+        <div class="cart-empty" data-cart-empty>
+          <span aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M7 10h18l-2 17H9L7 10Z"></path><path d="M12 11V8a4 4 0 0 1 8 0v3"></path></svg>
+          </span>
+          <h3>Your basket is empty</h3>
+          <p>Add an accessory and it will appear here.</p>
+          <button type="button" data-cart-close>Continue shopping</button>
+        </div>
+      </div>
+
+      <div class="cart-drawer__footer is-hidden" data-cart-footer>
+        <div class="cart-subtotal"><span>Example subtotal</span><strong data-cart-subtotal>€0.00</strong></div>
+        <p>Dan will confirm compatibility, stock and the final price before collection or payment.</p>
+        <button type="button" class="button button--primary button--wide" data-checkout>
+          Email order enquiry
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 6 6-6 6"></path></svg>
+        </button>
+        <small>No account or online payment is required.</small>
+      </div>
+    </aside>
+
+    <div class="shop-toast" role="status" aria-live="polite" data-shop-toast></div>
+
+    <script src="script.js"></script>
+    <script src="shop.js"></script>
+  </body>
+</html>

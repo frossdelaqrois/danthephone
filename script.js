@@ -30,7 +30,7 @@ const hoursStatus = document.querySelector("[data-hours-status]");
 const hoursNote = document.querySelector("[data-hours-note]");
 const today = new Date().getDay();
 
-if (today === 0) {
+if (today === 0 && hoursStatus && hoursNote) {
   hoursStatus.textContent = "Closed today";
   hoursNote.textContent = "Sunday";
 }

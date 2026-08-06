@@ -58,7 +58,7 @@ repairForm?.addEventListener("submit", (event) => {
 
   lines.push("", "Thanks");
 
-  window.location.href = `mailto:danthephone@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+  window.emailComposer.open({ subject, lines });
 });
 
 document.querySelectorAll("[data-year]").forEach((element) => {

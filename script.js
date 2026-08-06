@@ -35,6 +35,19 @@ if (today === 0 && hoursStatus && hoursNote) {
   hoursNote.textContent = "Sunday";
 }
 
+document.querySelectorAll("[data-repair-issue]").forEach((link) => {
+  link.addEventListener("click", () => {
+    const issue = [...(repairForm?.querySelectorAll('input[name="issue"]') || [])].find(
+      (option) => option.value === link.dataset.repairIssue,
+    );
+
+    if (!issue) return;
+
+    issue.checked = true;
+    issue.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+});
+
 repairForm?.addEventListener("submit", (event) => {
   event.preventDefault();
 

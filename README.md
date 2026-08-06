@@ -17,6 +17,7 @@ Then open the local URL shown in the terminal.
 - Responsive desktop, tablet and mobile layouts
 - Accessible mobile navigation and keyboard focus states
 - Interactive repair enquiry that prepares a pre-filled email
+- Example accessories shop with search, filters, persistent basket and email checkout
 - Click-to-call, email, directions and embedded map actions
 - Dan the Phone’s original service, business and contact information
 - Self-contained local image assets

@@ -225,7 +225,10 @@ document.querySelector("[data-checkout]")?.addEventListener("click", () => {
     "Thanks",
   ];
 
-  window.location.href = `mailto:danthephone@gmail.com?subject=${encodeURIComponent("Accessory order enquiry")}&body=${encodeURIComponent(lines.join("\n"))}`;
+  window.emailComposer.open({
+    subject: "Accessory order enquiry",
+    lines,
+  });
 });
 
 document.addEventListener("keydown", (event) => {
